@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>AI Lead Qualification System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex justify-center items-center">
+
+  <div class="bg-white p-8 rounded-2xl shadow-2xl w-[700px]">
+
+    <h1 class="text-3xl font-bold mb-6 text-center">
+      AI Lead Qualification System
+    </h1>
+
+    <div class="space-y-4">
+
+      <input
+        id="name"
+        type="text"
+        placeholder="Name"
+        class="w-full border p-3 rounded"
+      >
+
+      <input
+        id="email"
+        type="email"
+        placeholder="Email"
+        class="w-full border p-3 rounded"
+      >
+
+      <input
+        id="business"
+        type="text"
+        placeholder="Business Type"
+        class="w-full border p-3 rounded"
+      >
+
+      <textarea
+        id="requirement"
+        placeholder="Requirement"
+        class="w-full border p-3 rounded"
+      ></textarea>
+
+      <input
+        id="budget"
+        type="text"
+        placeholder="Budget"
+        class="w-full border p-3 rounded"
+      >
+
+      <button
+        id="btn"
+        type="button"
+        class="w-full bg-blue-600 text-white p-3 rounded"
+      >
+        Analyze Lead
+      </button>
+
+    </div>
+
+    <div
+      id="result"
+      class="mt-6 bg-black text-green-400 p-5 rounded min-h-[250px] whitespace-pre-wrap"
+    >
+Result will appear here...
+    </div>
+
+  </div>
+
+  <script>
+
+    const btn = document.getElementById("btn");
+
+    btn.addEventListener("click", async function () {
+
+      const resultDiv = document.getElementById("result");
+
+      btn.innerText = "Analyzing...";
+      btn.disabled = true;
+
+      resultDiv.innerText = "Generating AI response...";
+
+      const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        business_type: document.getElementById("business").value,
+        requirement: document.getElementById("requirement").value,
+        budget: document.getElementById("budget").value
+      };
+
+      try {
+
+        const response = await fetch(
+          "http://127.0.0.1:8000/analyze-lead",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+          }
+        );
+
+        const result = await response.json();
+
+        console.log(result);
+
+        resultDiv.innerText = result.result;
+
+      } catch (error) {
+
+        console.log(error);
+
+        resultDiv.innerText =
+          "Backend connection error.";
+
+      }
+
+      btn.innerText = "Analyze Lead";
+      btn.disabled = false;
+
+    });
+
+  </script>
+
+</body>
+
+</html>
